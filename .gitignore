@@ -11,3 +11,5 @@
 **/.vscode/
 *.pyc
 *.log
+
+sbcred.env

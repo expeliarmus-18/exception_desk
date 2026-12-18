@@ -1,5 +1,42 @@
 spring:
   application:
     name: exceptiondesk-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/exceptiondesk}
+    username: ${DB_USERNAME:exceptiondesk_app}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: business
+  flyway:
+    enabled: true
+    default-schema: business
+    schemas: business
+    create-schemas: false
+    clean-disabled: true
+  mvc:
+    problemdetails:
+      enabled: true
 server:
   port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+app:
+  security:
+    jwt-secret: ${JWT_SECRET}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  demo:
+    enabled: ${DEMO_ACCOUNTS_ENABLED:false}
+    admin-password: ${DEMO_ADMIN_PASSWORD:}
+    analyst-password: ${DEMO_ANALYST_PASSWORD:}
+    manager-password: ${DEMO_MANAGER_PASSWORD:}
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
