@@ -7,3 +7,13 @@
 - Seeded demo accounts with environment-supplied passwords; no public privileged registration.
 - Markdown/plain text policy upload first; no PDF ingestion requirement in MVP.
 - Day 1 health-only services; auth, DB and workflow deferred to subsequent scheduled phases.
+
+## Day 2 (2026-12-18)
+- Keep VersionWise's Nimbus HS256, Spring Security resource server, BCrypt, DTO normalization, UUID/JPA user repository, but use exceptiondesk issuer, audience, UUID subject, token_use and exactly one role. Explicit expiration is required; no clock-skew allowance for this single-service MVP. Future internal tokens must be distinct in purpose and audience.
+- Use PostgreSQL business schema, with dedicated non-superuser schema owner for Flyway and runtime in local MVP; no permissions to future policy schema. Separating migrations and least-privilege runtime DB users is a production follow-up.
+- Check live active state and role on each bearer request. Costs one repository lookup, but revokes access on disable/role change without waiting for expiry. No refresh or logout/revocation list yet. JWT length check is a floor; generate high-entropy random secret.
+- Opt-in startup-only demo seeding with three fixed synthetic emails and distinct environment-supplied passwords. INSERT ON CONFLICT preserves passwords and roles; collisions with incorrect roles fail startup. No public signup, no password reset or public user mutation API.
+- Admin-only read endpoint provides real role authorization check; no role-probe/placeholder routes. Method-level guard plus default-deny HTTP route rules. Day 3+ add role rules as endpoints arrive; resource ownership comes with case data.
+- Spring Boot reads process env; local PowerShell helper prompts without saving secrets. Existing .env untouched. JWT key generated for terminal session only; deployment will use stable secret management.
+- Springdoc OpenAPI 2.10.2 is in compatible Spring Boot 3.5.x range (official compatibility: https://springdoc.org/v2/). Maven artifact resolution and swagger runtime are pending local verification.
+- Real PostgreSQL integration test DB, not H2. Health and JWT unit tests can run without any database. Login brute-force rate limiting, TLS deployment, audit of account changes, pagination and admin user management are deferred; do not expose the local demo deployment publicly before security hardening.

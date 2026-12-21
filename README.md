@@ -1,9 +1,11 @@
 # ExceptionDesk
-Agentic AI business exception management. Day 1 scaffold, not a complete application.
+Agentic AI business exception management. Day 2 security foundation; not a complete business application yet.
 
 ## Windows setup (PowerShell, separate terminals)
-- Backend: `cd backend; .\mvnw.cmd test; .\mvnw.cmd spring-boot:run`
+- Backend: follow [Day 2 setup](DAY02_SETUP.md) for PostgreSQL roles/schema, environment configuration, migration, authentication and tests. Start with `. .\scripts\day02-env.ps1` from root, then `cd backend; .\mvnw.cmd spring-boot:run`.
 - AI: `cd ai-service; py -3.11 -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt; .\.venv\Scripts\python.exe -m pytest; .\.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000`
 - Frontend: `cd frontend; npm install; npm run build; npm run dev`
 
-Health: http://localhost:8080/api/health and http://localhost:8000/health. Frontend: http://localhost:5173. PostgreSQL is deliberately not required until Day 2. Use Node 22.12+ or a compatible Node 20.19+ release. Commit the generated package-lock.json.
+Health: http://localhost:8080/api/health and http://localhost:8000/health. Swagger: http://localhost:8080/swagger-ui/index.html. Frontend: http://localhost:5173. Use Node 22.12+ or compatible Node 20.19+. Commit the generated package-lock.json. Never commit .env or real secrets.
+
+See [API contract](API_CONTRACT.md), [architecture](ARCHITECTURE.md), [project state](PROJECT_STATE.md), [decisions](DECISIONS.md) and [handoff](HANDOFF.md).
