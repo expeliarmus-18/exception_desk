@@ -1,11 +1,7 @@
-# Handoff — Day 2 Security Foundation
+# Handoff — Day 3 Business Domain
 
-Day 1 confirmed by user; patch based on the saved Day 1 foundation ZIP (revision 4), not VersionWise. Local current Git commit hash and any user edits unknown. Review patch before overwriting files. No actual .env, AI/frontend changes or compiled artifacts included.
+Day 2 verified by user: 14 automated / 8 Postman checks passed, security d771600 and docs 373f6e2 pushed to main. User created feature/day03-business-domain.
 
-Day 2 patch contains dedicated PostgreSQL business schema configuration, Flyway V1, UUID users, three roles, BCrypt, secure optional seeding, JWT login/validation, live account checks, scoped endpoint rules, ProblemDetail handlers and Swagger configuration. See API_CONTRACT.md for implemented endpoints and DAY02_SETUP.md for Windows commands.
+Day 3 patch authored on saved Day 2 source snapshot; GitHub remote fetch failed, so preserve user edits. Apply root-relative patch and run DAY03_SETUP.md against separate test DB. New V2 migration only; never modify V1. Business domain adds five tables, JPA UUID entities, repositories, explicit DTO mapping, bounded pagination, read-only order APIs including item and shipment evidence, analyst-only case creation and scoped case read APIs, optional synthetic data. New case is OPEN/unassigned, creator from JWT, version 0. Day 3 has nine additional integration tests; expected 23 total including 14 Day 2 tests. The current authoring workspace lacks javac/Maven/PostgreSQL, so no claim of successful compile/runtime; Windows gate required.
 
-Authoring verification: core compilation and independent BCrypt/JWT mock-repository smoke check succeeded. Maven, actual PostgreSQL, springdoc runtime and JUnit integration results await local execution. Follow setup, run `.\mvnw.cmd test` against separate exceptiondesk_test DB, verify Postman and commit. Do not advance on a failed Day 2 gate.
-
-Next exact task (Day 3 after confirmation): design Flyway V2 for orders, order_items, shipments, shipment_events and exception_cases, with UUID relationships and validated DTOs, use role rules derived from API_CONTRACT and decisions, repositories/services/endpoints, synthetic seed records, tests and updated project docs. Keep workflow transitions, audit and approvals for Day 4 as scheduled.
-
-Additional authoring verification: ran an embedded Spring Boot 3.5.16 HTTP smoke harness using a fake repository (not PostgreSQL). All 13 checks passed: public health, anonymous denial, request validation, invalid login, login and profile for every role, ADMIN list access, and ANALYST/MANAGER list denial. Swagger was excluded because its dependency was unavailable.
+Next Day 4: manager-only assignment of active analysts; case transition guards; optimistic concurrency and idempotency keys, transactional audit; design versioned investigation + approval persistence. Do not introduce unrestricted status patching, allow admins to self-assign/approve, or open a DB transaction during LLM calls. Preserve visibility filters. Add new V3 migration and dedicated tests; no edits to applied V2. Delay external AI until Day 5. 

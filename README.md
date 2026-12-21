@@ -1,5 +1,7 @@
 # ExceptionDesk
-Agentic AI business exception management. Day 2 security foundation; not a complete business application yet.
+Agentic AI business exception management. Day 3 business domain and security foundation; workflow and AI are upcoming.
+
+For the business domain and synthetic fixture data, follow [Day 3 setup](DAY03_SETUP.md).
 
 ## Windows setup (PowerShell, separate terminals)
 - Backend: follow [Day 2 setup](DAY02_SETUP.md) for PostgreSQL roles/schema, environment configuration, migration, authentication and tests. Start with `. .\scripts\day02-env.ps1` from root, then `cd backend; .\mvnw.cmd spring-boot:run`.

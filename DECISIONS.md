@@ -17,3 +17,11 @@
 - Spring Boot reads process env; local PowerShell helper prompts without saving secrets. Existing .env untouched. JWT key generated for terminal session only; deployment will use stable secret management.
 - Springdoc OpenAPI 2.10.2 is in compatible Spring Boot 3.5.x range (official compatibility: https://springdoc.org/v2/). Maven artifact resolution and swagger runtime are pending local verification.
 - Real PostgreSQL integration test DB, not H2. Health and JWT unit tests can run without any database. Login brute-force rate limiting, TLS deployment, audit of account changes, pagination and admin user management are deferred; do not expose the local demo deployment publicly before security hardening.
+
+## Day 3 (2026-12-21)
+- Retain the three finalized categories only. No payment/inventory expansion.
+- Use database foreign keys plus scalar UUID JPA mappings; no lazy ORM relationship serialization. Explicit batch event read, stable bounded pagination, DTOs, and no direct entity exposure.
+- Day 3 orders are read-only and synthetic, independently opt-in via DEMO_BUSINESS_DATA_ENABLED. Production admin order ingestion/management is not a Day 3 requirement; no real personal data.
+- Case creation ANALYST only; authenticated JWT identity is authoritative, initialized OPEN and unassigned. Analyst sees creator/assignee cases only, hidden case IDs give 404. ADMIN and MANAGER read all. Analyze permitted shared order catalog because MVP is a single internal organization; multi-tenant access not implemented.
+- Explicit DB constraints and indexes, enum strings, JPA @Version, UTC timestamps. Money stored NUMERIC(12,2), calculated using BigDecimal; no shipping/tax.
+- Case creation idempotency and audit, workflow actions, assignment role validation and optimistic conflict handling are Day 4. Do not mistake @Version alone for full workflow/concurrency guarantees.

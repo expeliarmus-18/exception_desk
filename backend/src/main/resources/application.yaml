@@ -32,6 +32,7 @@ app:
     allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
   demo:
     enabled: ${DEMO_ACCOUNTS_ENABLED:false}
+    business-enabled: ${DEMO_BUSINESS_DATA_ENABLED:false}
     admin-password: ${DEMO_ADMIN_PASSWORD:}
     analyst-password: ${DEMO_ANALYST_PASSWORD:}
     manager-password: ${DEMO_MANAGER_PASSWORD:}
