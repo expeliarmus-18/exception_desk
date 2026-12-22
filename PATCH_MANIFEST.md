@@ -1,20 +1,40 @@
-# Day 4 patch — Case workflow and human decisions
+# Day 5 patch — Groq and Policy RAG
 
-Baseline: saved Day 3 source artifact, 23 tests and 8 manual checks passed as reported. Merge Day 3 and branch feature/day04-workflow before applying. Root-relative archive; no deletions.
+Baseline: verified Day 4 artifact plus existing Day 1 AI scaffold; user reports local tests/manual passed. Root-relative overlay; preserve actual .env and user edits. No deletions or Java migrations/source changes.
 
 ## Added
-- `DAY04_SETUP.md`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/IdempotencyService.java`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/LocalMockInvestigator.java`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/WorkflowController.java`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/WorkflowDtos.java`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/WorkflowService.java`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/WorkflowStore.java`
-- `backend/src/main/resources/db/migration/V3__create_case_workflow.sql`
-- `backend/src/test/java/com/exceptiondesk/backend/WorkflowIntegrationTest.java`
+- `DAY05_SETUP.md`
+- `ai-service/.env.example`
+- `ai-service/app/api/routes/llm.py`
+- `ai-service/app/api/routes/policies.py`
+- `ai-service/app/config.py`
+- `ai-service/app/db.py`
+- `ai-service/app/errors.py`
+- `ai-service/app/llm/__init__.py`
+- `ai-service/app/llm/groq.py`
+- `ai-service/app/migrate.py`
+- `ai-service/app/rag/__init__.py`
+- `ai-service/app/rag/chunking.py`
+- `ai-service/app/rag/embeddings.py`
+- `ai-service/app/rag/repository.py`
+- `ai-service/app/rag/retrieval.py`
+- `ai-service/app/rag/schemas.py`
+- `ai-service/app/rag/service.py`
+- `ai-service/app/security.py`
+- `ai-service/app/seed_policies.py`
+- `ai-service/policies/DELAYED_SHIPMENT.md`
+- `ai-service/policies/DELIVERED_NOT_RECEIVED.md`
+- `ai-service/policies/GENERAL.md`
+- `ai-service/policies/INCORRECT_OR_DAMAGED_PRODUCT.md`
+- `ai-service/sql/001_policy_store.sql`
+- `ai-service/tests/test_internal_api.py`
+- `ai-service/tests/test_policy_api.py`
+- `ai-service/tests/test_provider.py`
+- `ai-service/tests/test_rag.py`
 
 ## Modified
 - `.env.example`
+- `.gitignore`
 - `API_CONTRACT.md`
 - `ARCHITECTURE.md`
 - `DECISIONS.md`
@@ -22,13 +42,7 @@ Baseline: saved Day 3 source artifact, 23 tests and 8 manual checks passed as re
 - `PATCH_MANIFEST.md`
 - `PROJECT_STATE.md`
 - `README.md`
-- `backend/src/main/java/com/exceptiondesk/backend/config/SecurityConfig.java`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/BusinessController.java`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/BusinessService.java`
-- `backend/src/main/java/com/exceptiondesk/backend/domain/ExceptionCase.java`
-- `backend/src/main/java/com/exceptiondesk/backend/error/GlobalExceptionHandler.java`
-- `backend/src/main/java/com/exceptiondesk/backend/repository/UserRepository.java`
-- `backend/src/main/resources/application.yaml`
-- `backend/src/test/java/com/exceptiondesk/backend/BusinessDomainIntegrationTest.java`
+- `ai-service/app/main.py`
+- `ai-service/requirements.txt`
 
-Preserves V1 and V2, Maven POM, scripts, AI/frontend. No real credentials/build artifacts included. Adds required Idempotency-Key to POST /api/cases. Day 4 local simulator, not actual AI. See DAY04_SETUP.md. Main sources except untouched OpenApiConfig compiled; 19 standalone smoke assertions passed; full DB/Maven tests pending.
+No actual credentials, env folders, model caches or compiled artifacts. See DAY05_SETUP.md for local database role/schema, migration, seed, tests and live verification. User-selected real Groq only (test doubles only in tests).

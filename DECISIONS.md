@@ -32,3 +32,8 @@
 - Manager assigns active analyst only in OPEN, INVESTIGATION_FAILED, REJECTED. Analyst may investigate/submit assigned cases; creator-only visibility is not mutation authorization. Admin read only. Manager-only active analyst directory.
 - Store each investigation attempt and one separate decision per attempt. Approval/rejection explicitly refers to latest successful attempt, no real-world mutation. Audit creation backfill for Day 3, append-only by application convention. JDBC JSONB and unique-key reservation alongside JPA under shared transaction.
 - Pure local mock, OFF by default. Missing line items produces persisted failed attempt for retry test. No real external call; Day 7 split transactions and recovery. Do not label local mock output AI/RAG.
+
+## Day 5 (2026-12-22)
+- User confirmed Python 3.12.9 with .desk and installed dependencies. Add .desk to gitignore. Single Groq runtime provider as explicitly requested; no fallback or provider mocks in app. HTTP transport/in-memory doubles in tests only.
+- AI role owns separate ai schema; explicit migrations and immutable policy versions. JSONB normalized BGE arrays rather than pgvector installation; exact retrieval capped at 2000. Character-based whitespace-aware chunks; no PDF parsing. Positive-IDF BM25 implemented directly for transparency/tiny corpus; previously installed rank-bm25 not required.
+- Internal shared secret, service-specific env, loopback, no credential logging. First live Groq check performed only by user. No changes to Java, Day 4 local workflow simulation remains until integration. Demo policies fictional.

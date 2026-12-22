@@ -1,7 +1,7 @@
 .env
 .env.*
 !.env.example
-**/.desk/
+**/.venv/
 **/__pycache__/
 **/.pytest_cache/
 **/target/
@@ -12,4 +12,4 @@
 *.pyc
 *.log
 
-sbcred.env
+**/.desk/
