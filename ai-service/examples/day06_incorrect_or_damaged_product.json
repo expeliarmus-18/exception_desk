@@ -1,0 +1,46 @@
+{
+  "investigation_id": "220c4e25-4311-4153-aa30-62375203d77a",
+  "case_id": "ece7081c-958d-4ade-b297-ab410d02dcec",
+  "order_id": "aca71f87-733f-4560-bfdb-41de4eddc49e",
+  "category": "INCORRECT_OR_DAMAGED_PRODUCT",
+  "description": "Customer reports the received mug is damaged.",
+  "snapshot": {
+    "order": {
+      "id": "aca71f87-733f-4560-bfdb-41de4eddc49e",
+      "orderNumber": "SYNTHETIC-DAY06-003",
+      "customerReference": "SYNTHETIC-CUSTOMER",
+      "status": "DELIVERED",
+      "currency": "INR",
+      "placedAt": "2026-12-10T09:00:00Z"
+    },
+    "items": [
+      {
+        "id": "ba9e6749-2de2-4f95-b406-4f9653340db5",
+        "sku": "SKU-MUG",
+        "productName": "Insulated travel mug",
+        "quantity": 1,
+        "unitPrice": 2499
+      }
+    ],
+    "shipments": [
+      {
+        "id": "bad0cd7c-710f-400e-8f0e-0edc03484620",
+        "trackingNumber": "SYNTHETIC-TRACK",
+        "carrier": "Demo Parcel",
+        "status": "DELIVERED",
+        "expectedDeliveryAt": "2026-12-15T18:00:00Z",
+        "deliveredAt": "2026-12-15T15:00:00Z",
+        "deliveryEvidence": "Synthetic carrier delivery scan; actual receipt not independently verified.",
+        "events": [
+          {
+            "id": "4ffb4fd2-dbc6-4dbb-9218-4e548856b708",
+            "eventType": "DELIVERED",
+            "description": "Synthetic delivery scan.",
+            "occurredAt": "2026-12-15T15:00:00Z"
+          }
+        ]
+      }
+    ],
+    "totalAmount": 2499
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "investigation_id": "e0de68a3-8208-46b1-bfd6-24a93a195220",
+  "case_id": "ef4e85c1-09d1-4d29-81b9-a229c1716770",
+  "order_id": "5d5aa3ff-3260-420b-94d3-3ec2b64836e7",
+  "category": "DELAYED_SHIPMENT",
+  "description": "The customer reports a headset shipment has not arrived past the promised delivery date.",
+  "snapshot": {
+    "order": {
+      "id": "5d5aa3ff-3260-420b-94d3-3ec2b64836e7",
+      "orderNumber": "SYNTHETIC-DAY06-001",
+      "customerReference": "SYNTHETIC-CUSTOMER",
+      "status": "SHIPPED",
+      "currency": "INR",
+      "placedAt": "2026-12-10T09:00:00Z"
+    },
+    "items": [
+      {
+        "id": "4c5375f6-706a-41ce-a0eb-b6d50449d559",
+        "sku": "SKU-HEADSET",
+        "productName": "Wireless headset",
+        "quantity": 1,
+        "unitPrice": 2499
+      }
+    ],
+    "shipments": [
+      {
+        "id": "a51e7cab-72b9-4a3f-bdd1-33cf5dca199e",
+        "trackingNumber": "SYNTHETIC-TRACK",
+        "carrier": "Demo Parcel",
+        "status": "IN_TRANSIT",
+        "expectedDeliveryAt": "2026-12-15T18:00:00Z",
+        "deliveredAt": null,
+        "deliveryEvidence": null,
+        "events": [
+          {
+            "id": "d6838b11-ab3b-4785-9e08-9a13470f94a6",
+            "eventType": "IN_TRANSIT",
+            "description": "Synthetic shipment scanned at sorting hub.",
+            "occurredAt": "2026-12-14T11:00:00Z"
+          }
+        ]
+      }
+    ],
+    "totalAmount": 2499
+  }
+}

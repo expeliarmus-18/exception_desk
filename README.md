@@ -1,7 +1,7 @@
 # ExceptionDesk
-Agentic AI business exception management. Day 5 AI service with Groq policy RAG foundation; agent orchestration and Java integration are upcoming.
+Agentic AI business exception management. Day 6 four-agent orchestration with Groq and policy retrieval; Java integration upcoming.
 
-For AI setup, see [Day 5 setup](DAY05_SETUP.md). For workflow (including required idempotency headers), see [Day 4 setup](DAY04_SETUP.md). For historical setup of the business domain and synthetic fixtures, see [Day 3 setup](DAY03_SETUP.md).
+For agent setup, see [Day 6 setup](DAY06_SETUP.md). For AI setup, see [Day 5 setup](DAY05_SETUP.md). For workflow (including required idempotency headers), see [Day 4 setup](DAY04_SETUP.md). For historical setup of the business domain and synthetic fixtures, see [Day 3 setup](DAY03_SETUP.md).
 
 ## Windows setup (PowerShell, separate terminals)
 - Backend: follow [Day 2 setup](DAY02_SETUP.md) for PostgreSQL roles/schema, environment configuration, migration, authentication and tests. Start with `. .\scripts\day02-env.ps1` from root, then `cd backend; .\mvnw.cmd spring-boot:run`.

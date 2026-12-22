@@ -1,0 +1,46 @@
+{
+  "investigation_id": "5dae7947-a01b-43ea-b486-82e52123d39a",
+  "case_id": "82200391-db06-47ed-9551-2cb82b62b582",
+  "order_id": "839c293b-b805-46bd-8bfe-fa9fb51b5fc7",
+  "category": "DELIVERED_NOT_RECEIVED",
+  "description": "Customer reports a delivered keyboard shipment has not been received.",
+  "snapshot": {
+    "order": {
+      "id": "839c293b-b805-46bd-8bfe-fa9fb51b5fc7",
+      "orderNumber": "SYNTHETIC-DAY06-002",
+      "customerReference": "SYNTHETIC-CUSTOMER",
+      "status": "DELIVERED",
+      "currency": "INR",
+      "placedAt": "2026-12-10T09:00:00Z"
+    },
+    "items": [
+      {
+        "id": "581dc52b-88f2-4368-989a-25554a15bb0b",
+        "sku": "SKU-KEYBOARD",
+        "productName": "Mechanical keyboard",
+        "quantity": 1,
+        "unitPrice": 2499
+      }
+    ],
+    "shipments": [
+      {
+        "id": "9d80d3fb-7795-443b-b0ce-87164e907629",
+        "trackingNumber": "SYNTHETIC-TRACK",
+        "carrier": "Demo Parcel",
+        "status": "DELIVERED",
+        "expectedDeliveryAt": "2026-12-15T18:00:00Z",
+        "deliveredAt": "2026-12-15T15:00:00Z",
+        "deliveryEvidence": "Synthetic carrier delivery scan; actual receipt not independently verified.",
+        "events": [
+          {
+            "id": "3d42990e-942e-458a-9ec3-0b4226ad1157",
+            "eventType": "DELIVERED",
+            "description": "Synthetic delivery scan.",
+            "occurredAt": "2026-12-15T15:00:00Z"
+          }
+        ]
+      }
+    ],
+    "totalAmount": 2499
+  }
+}
