@@ -30,6 +30,8 @@ app:
   security:
     jwt-secret: ${JWT_SECRET}
     allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  workflow:
+    mock-investigation-enabled: ${MOCK_INVESTIGATION_ENABLED:false}
   demo:
     enabled: ${DEMO_ACCOUNTS_ENABLED:false}
     business-enabled: ${DEMO_BUSINESS_DATA_ENABLED:false}

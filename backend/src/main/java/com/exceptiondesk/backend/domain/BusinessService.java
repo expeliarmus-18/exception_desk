@@ -22,14 +22,19 @@ public class BusinessService {
     private final ShipmentRepository shipments;
     private final ShipmentEventRepository events;
     private final ExceptionCaseRepository cases;
+    private final IdempotencyService idempotency;
+    private final WorkflowStore workflowStore;
 
     public BusinessService(BusinessOrderRepository orders, OrderItemRepository items, ShipmentRepository shipments,
-                           ShipmentEventRepository events, ExceptionCaseRepository cases) {
+                           ShipmentEventRepository events, ExceptionCaseRepository cases,
+                           IdempotencyService idempotency, WorkflowStore workflowStore) {
         this.orders = orders;
         this.items = items;
         this.shipments = shipments;
         this.events = events;
         this.cases = cases;
+        this.idempotency = idempotency;
+        this.workflowStore = workflowStore;
     }
 
     private static PageRequest page(int page, int size, String sortField) {
@@ -63,12 +68,16 @@ public class BusinessService {
     }
 
     @Transactional
-    public CaseResponse createCase(CreateCaseRequest request, UUID actor, UserRole role) {
+    public CaseResponse createCase(CreateCaseRequest request, UUID actor, UserRole role, String key) {
         if (role != UserRole.ANALYST) throw new AccessDeniedException("Only analysts create cases");
-        if (!orders.existsById(request.orderId()))
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found");
-        return CaseResponse.from(cases.saveAndFlush(ExceptionCase.open(
-                request.orderId(), request.category(), request.description(), actor)));
+        return idempotency.execute(actor, key, "create-case", request, CaseResponse.class, () -> {
+            if (!orders.existsById(request.orderId()))
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found");
+            ExceptionCase created = cases.saveAndFlush(ExceptionCase.open(
+                    request.orderId(), request.category(), request.description(), actor));
+            workflowStore.audit(created.getId(), actor, null, "CASE_CREATED", null, created.getStatus(), Map.of());
+            return CaseResponse.from(created);
+        });
     }
 
     @Transactional(readOnly = true)

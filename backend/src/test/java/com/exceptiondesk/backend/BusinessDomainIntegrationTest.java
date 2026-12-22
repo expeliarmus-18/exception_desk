@@ -64,7 +64,7 @@ class BusinessDomainIntegrationTest {
                 "description", "Customer reports shipment is late."));
     }
     private JsonNode create(Actor actor, UUID order) throws Exception {
-        var response = mvc.perform(post("/api/cases").header("Authorization", bearer(actor))
+        var response = mvc.perform(post("/api/cases").header("Idempotency-Key", UUID.randomUUID().toString()).header("Authorization", bearer(actor))
                         .contentType(MediaType.APPLICATION_JSON).content(request(order)))
                 .andExpect(status().isCreated()).andReturn().getResponse();
         JsonNode result = json.readTree(response.getContentAsString());
@@ -124,7 +124,7 @@ class BusinessDomainIntegrationTest {
         var body = json.writeValueAsString(Map.of("orderId", orderId("001"), "category","DELAYED_SHIPMENT",
                 "description","  Shipment is overdue.  ", "status","RESOLVED","createdBy",UUID.randomUUID(),
                 "assignedTo",UUID.randomUUID()));
-        var response = mvc.perform(post("/api/cases").header("Authorization",bearer(analyst))
+        var response = mvc.perform(post("/api/cases").header("Idempotency-Key", UUID.randomUUID().toString()).header("Authorization",bearer(analyst))
                         .contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.status").value("OPEN"))
                 .andExpect(jsonPath("$.description").value("Shipment is overdue."))
@@ -140,21 +140,21 @@ class BusinessDomainIntegrationTest {
 
     @Test void caseCreationRejectsOtherRolesAndBadInput() throws Exception {
         String body = request(orderId("001"));
-        mvc.perform(post("/api/cases").contentType(MediaType.APPLICATION_JSON).content(body))
+        mvc.perform(post("/api/cases").header("Idempotency-Key", UUID.randomUUID().toString()).contentType(MediaType.APPLICATION_JSON).content(body))
                 .andExpect(status().isUnauthorized());
         for (String role : new String[]{"admin","manager"}) {
-            mvc.perform(post("/api/cases").header("Authorization",bearer(login(role)))
+            mvc.perform(post("/api/cases").header("Idempotency-Key", UUID.randomUUID().toString()).header("Authorization",bearer(login(role)))
                             .contentType(MediaType.APPLICATION_JSON).content(body))
                     .andExpect(status().isForbidden());
         }
         Actor analyst = login("analyst");
         for (String invalid : new String[]{"{}", "{\"category\":\"UNSUPPORTED\"}",
                 json.writeValueAsString(Map.of("orderId",orderId("001"),"category","DELAYED_SHIPMENT","description"," "))}) {
-            mvc.perform(post("/api/cases").header("Authorization",bearer(analyst))
+            mvc.perform(post("/api/cases").header("Idempotency-Key", UUID.randomUUID().toString()).header("Authorization",bearer(analyst))
                             .contentType(MediaType.APPLICATION_JSON).content(invalid))
                     .andExpect(status().isBadRequest());
         }
-        mvc.perform(post("/api/cases").header("Authorization",bearer(analyst))
+        mvc.perform(post("/api/cases").header("Idempotency-Key", UUID.randomUUID().toString()).header("Authorization",bearer(analyst))
                         .contentType(MediaType.APPLICATION_JSON).content(request(UUID.randomUUID())))
                 .andExpect(status().isNotFound());
     }

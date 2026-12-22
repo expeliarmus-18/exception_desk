@@ -25,3 +25,10 @@
 - Case creation ANALYST only; authenticated JWT identity is authoritative, initialized OPEN and unassigned. Analyst sees creator/assignee cases only, hidden case IDs give 404. ADMIN and MANAGER read all. Analyze permitted shared order catalog because MVP is a single internal organization; multi-tenant access not implemented.
 - Explicit DB constraints and indexes, enum strings, JPA @Version, UTC timestamps. Money stored NUMERIC(12,2), calculated using BigDecimal; no shipping/tax.
 - Case creation idempotency and audit, workflow actions, assignment role validation and optimistic conflict handling are Day 4. Do not mistake @Version alone for full workflow/concurrency guarantees.
+
+## Day 4
+- Require Idempotency-Key on every case mutation, including Day 3 create. Scope across actor+key; operation/path and canonical DTO content hash. Reserve before mutation with PostgreSQL unique conflict handling; replay only after role/resource checks. No successful partial records; all writes in same transaction. Retain keys indefinitely in local MVP; production retention and privacy policy deferred.
+- ExpectedVersion plus JPA @Version; intermediate flush before investigation attempt allocation and final decision. 409 on stale or illegal transition, rollback of attempted mutations.
+- Manager assigns active analyst only in OPEN, INVESTIGATION_FAILED, REJECTED. Analyst may investigate/submit assigned cases; creator-only visibility is not mutation authorization. Admin read only. Manager-only active analyst directory.
+- Store each investigation attempt and one separate decision per attempt. Approval/rejection explicitly refers to latest successful attempt, no real-world mutation. Audit creation backfill for Day 3, append-only by application convention. JDBC JSONB and unique-key reservation alongside JPA under shared transaction.
+- Pure local mock, OFF by default. Missing line items produces persisted failed attempt for retry test. No real external call; Day 7 split transactions and recovery. Do not label local mock output AI/RAG.

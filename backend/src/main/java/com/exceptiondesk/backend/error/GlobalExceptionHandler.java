@@ -26,6 +26,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, problem, headers, status, request);
     }
 
+    @ExceptionHandler({org.springframework.dao.OptimisticLockingFailureException.class, jakarta.persistence.OptimisticLockException.class})
+    public ResponseEntity<ProblemDetail> staleVersion(HttpServletRequest request) {
+        return problem(HttpStatus.CONFLICT, "Case version changed; refresh the case before retrying", request);
+    }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ProblemDetail> conflict(HttpServletRequest request) {
         return problem(HttpStatus.CONFLICT, "Request conflicts with existing data", request);

@@ -1,4 +1,4 @@
-# API contract — Day 3
+# API contract — Day 4
 
 ## Implemented endpoints
 All Java routes default to denied unless explicitly authorized. Bearer JWT goes in Authorization header, not cookies. JSON bodies use Content-Type: application/json.
@@ -29,7 +29,7 @@ Access token: HS256, issuer exceptiondesk, audience exceptiondesk-api, subject c
 RFC 9457-style ProblemDetail JSON: type, title, status, detail, instance; validation errors may include errors[{field,message}]. 400 invalid request; 401 missing, invalid, expired token or login credentials; 403 authenticated but forbidden; 409 integrity conflict; 500 unexpected server error (generic message, no internal stacktrace). Browser CORS rejection uses Spring's own CORS response before application handlers. Unknown routes are deny-by-default, so unauthorized callers may see 401/403 rather than 404.
 
 ### Planned (not implemented)
-POST /api/cases/{id}/assign, /investigate, /submit, /approve, /reject; GET/POST /api/policies; POST /internal/v1/investigations (AI); case-scoped read-only internal Java tools. Mutations use idempotency keys where relevant. Role and resource authorization enforce workflow; ADMIN does not inherit MANAGER permission.
+GET/POST /api/policies; POST /internal/v1/investigations (AI); case-scoped read-only internal Java tools. Mutations use idempotency keys where relevant. Role and resource authorization enforce workflow; ADMIN does not inherit MANAGER permission.
 
 ## Day 3 business APIs
 
@@ -47,6 +47,24 @@ OrderSummary: id UUID, orderNumber, customerReference (synthetic ID), status PLA
 
 CreateCaseRequest: orderId UUID, category DELAYED_SHIPMENT / DELIVERED_NOT_RECEIVED / INCORRECT_OR_DAMAGED_PRODUCT, description nonblank max 2000 characters. Actor from verified JWT; status always OPEN, assignedTo null. No user-supplied assignment or state. Response includes id, orderId, category, description, status, createdBy, assignedTo, createdAt, updatedAt, version.
 
-400 invalid request (including invalid pagination); 401 anonymous/invalid JWT; 403 role not allowed to create; 404 missing order or absent/inaccessible case. Analyst case details use 404 when not creator/assignee to avoid case ID enumeration. Admin has no manager/analyst workflow mutation access. 409 DB constraint conflict. No updates, deletes, approvals, assignment or investigation routes yet. POST case retry can duplicate cases until Day 4 idempotency implementation.
+400 invalid request (including invalid pagination); 401 anonymous/invalid JWT; 403 role not allowed to create; 404 missing order or absent/inaccessible case. Analyst case details use 404 when not creator/assignee to avoid case ID enumeration. Admin has no manager/analyst workflow mutation access. 409 DB constraint conflict. No unrestricted updates or deletes. Day 4 workflow routes below; POST case now requires Idempotency-Key.
 
 Enable opt-in demo orders via DEMO_BUSINESS_DATA_ENABLED=true; no automatic cases. Other roles cannot modify order data through these APIs.
+
+## Day 4 workflow (local simulator)
+Every case-mutating POST including create requires Idempotency-Key (1–128 ASCII letters, digits, dot, underscore, colon, hyphen). Actor+key unique. Different request with same key -> 409, same successful request replays response after current actor authorization. All workflow mutations below require nonnegative expectedVersion. A stale expectedVersion or optimistic write conflict returns 409. No general status PATCH.
+
+| Method/path | Actor | Body fields | Response |
+|---|---|---|---|
+| GET /api/assignees | MANAGER | page,size query | 200 active analyst UserResponse page |
+| POST /api/cases/{id}/assign | MANAGER | analystId,expectedVersion | 200 CaseResponse |
+| POST /api/cases/{id}/investigate | Assigned ANALYST | expectedVersion | 200 WorkflowResult |
+| POST /api/cases/{id}/submit | Assigned ANALYST | investigationId,expectedVersion | 200 WorkflowResult |
+| POST /api/cases/{id}/approve | MANAGER | investigationId,expectedVersion,reason | 200 WorkflowResult |
+| POST /api/cases/{id}/reject | MANAGER | investigationId,expectedVersion,reason | 200 WorkflowResult |
+| GET /api/cases/{id}/investigations | Same case visibility as Day 3 | page,size | 200 PageResponse newest attempt first |
+| GET /api/cases/{id}/audit | Same case visibility as Day 3 | page,size | 200 PageResponse chronological audit ID |
+
+WorkflowResult: caseData (CaseResponse), investigation (id,caseId,attempt,requestedBy,provider,status,evidence,recommendation,errorCode,startedAt,finishedAt,approval). Approval nullable; contains id,investigationId,decidedBy,decision,reason,decidedAt. Reason nonblank <=1000. Persisted FAILED investigation is 200 with caseData.status INVESTIGATION_FAILED and errorCode. MOCK_INVESTIGATION_ENABLED defaults false; new investigation disabled -> 503. This local mock never performs external work. Approve resolves internal case only; no real refund or replacement.
+
+Status rules: OPEN/REJECTED/INVESTIGATION_FAILED may be assigned or investigated; investigation requires assigned analyst. INVESTIGATING -> RECOMMENDATION_READY or INVESTIGATION_FAILED. RECOMMENDATION_READY -> PENDING_APPROVAL via latest successful investigation. Manager PENDING_APPROVAL -> RESOLVED or REJECTED, records decision on that investigation. Rejected requires new attempt before resubmission. All case list/resource rules retained. ADMIN has review but no workflow writes. Related audit, case changes, idempotency result and investigation/decision changes commit together in Day 4 local mock. Missing/invalid header or input, inactive/non-analyst assignment -> 400. Visible-but-unassigned analyst writing -> 403; absent or inaccessible case -> 404. Original successful replay can have an older version; GET current case before next operation.

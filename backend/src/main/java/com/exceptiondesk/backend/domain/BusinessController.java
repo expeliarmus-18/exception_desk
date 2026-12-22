@@ -46,8 +46,9 @@ public class BusinessController {
     @PostMapping("/cases")
     @PreAuthorize("hasRole('ANALYST')")
     public ResponseEntity<CaseResponse> createCase(@Valid @RequestBody CreateCaseRequest request,
-                                                   @AuthenticationPrincipal Jwt jwt) {
-        CaseResponse result = service.createCase(request, actor(jwt), role(jwt));
+                                                   @AuthenticationPrincipal Jwt jwt,
+                                                   @RequestHeader("Idempotency-Key") String key) {
+        CaseResponse result = service.createCase(request, actor(jwt), role(jwt), key);
         return ResponseEntity.created(URI.create("/api/cases/" + result.id())).body(result);
     }
 }

@@ -1,6 +1,8 @@
 package com.exceptiondesk.backend.domain;
 
 import jakarta.persistence.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -53,6 +55,57 @@ public class ExceptionCase {
         c.createdAt = Instant.now();
         c.updatedAt = c.createdAt;
         return c;
+    }
+
+    void assign(UUID analystId) {
+        requireStatus(CaseStatus.OPEN, CaseStatus.REJECTED, CaseStatus.INVESTIGATION_FAILED);
+        if (analystId.equals(assignedTo)) conflict("Case is already assigned to this analyst");
+        assignedTo = analystId;
+        updatedAt = Instant.now();
+    }
+
+    void startInvestigation() {
+        requireStatus(CaseStatus.OPEN, CaseStatus.REJECTED, CaseStatus.INVESTIGATION_FAILED);
+        if (assignedTo == null) conflict("Assign the case before investigation");
+        changeStatus(CaseStatus.INVESTIGATING);
+    }
+
+    void investigationSucceeded() {
+        requireStatus(CaseStatus.INVESTIGATING);
+        changeStatus(CaseStatus.RECOMMENDATION_READY);
+    }
+
+    void investigationFailed() {
+        requireStatus(CaseStatus.INVESTIGATING);
+        changeStatus(CaseStatus.INVESTIGATION_FAILED);
+    }
+
+    void submitRecommendation() {
+        requireStatus(CaseStatus.RECOMMENDATION_READY);
+        changeStatus(CaseStatus.PENDING_APPROVAL);
+    }
+
+    void decide(boolean approved) {
+        requireStatus(CaseStatus.PENDING_APPROVAL);
+        changeStatus(approved ? CaseStatus.RESOLVED : CaseStatus.REJECTED);
+    }
+
+    void checkVersion(long expected) {
+        if (version != expected) conflict("Case version changed; refresh the case before retrying");
+    }
+
+    private void changeStatus(CaseStatus next) {
+        status = next;
+        updatedAt = Instant.now();
+    }
+
+    private void requireStatus(CaseStatus... allowed) {
+        for (CaseStatus value : allowed) if (status == value) return;
+        conflict("Operation is not permitted in the current case status");
+    }
+
+    private static void conflict(String message) {
+        throw new ResponseStatusException(HttpStatus.CONFLICT, message);
     }
 
     public UUID getId() { return id; }
