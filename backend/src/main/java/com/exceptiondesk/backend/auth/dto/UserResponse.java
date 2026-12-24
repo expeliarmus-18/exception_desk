@@ -1,7 +1,7 @@
 package com.exceptiondesk.backend.auth.dto;
 
 import com.exceptiondesk.backend.entity.User;
-import com.exceptiondesk.backend.entity.UserRole;
+import com.exceptiondesk.backend.enums.UserRole;
 import java.time.Instant;
 import java.util.UUID;
 

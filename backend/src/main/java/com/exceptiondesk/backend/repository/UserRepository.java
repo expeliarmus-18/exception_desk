@@ -1,7 +1,7 @@
 package com.exceptiondesk.backend.repository;
 
 import com.exceptiondesk.backend.entity.User;
-import com.exceptiondesk.backend.entity.UserRole;
+import com.exceptiondesk.backend.enums.UserRole;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

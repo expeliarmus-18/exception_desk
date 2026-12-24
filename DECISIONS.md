@@ -43,3 +43,17 @@
 - Day 6 synthetic supplied snapshot (matches Java OrderDetail nested camelCase), scope match order_id and duplicate-check, bounded lists. No real Java scope authorization or case persistence yet. Do not expose raw endpoint publicly. Do not send real personal data; omit tracking/customer reference/carrier event free text/proof text from Groq prompts. 
 - Use declared category for policy/action control; classifier mismatch escalates. Evidence groups and category-specific policy citations enforced for nonmanual recommendations. Unknown refs/wrong action -> explicit manual-review rule, not fabricated Groq output. Insufficient evidence -> no resolution call, provider errors propagate. No claim that valid citations entail factual correctness; manager review remains required.
 - Trace returned; persistence and idempotent remote orchestration Day 7. 15 new integration/unit-style tests using test-only HTTPX transport/retrieval, no quota usage. 
+
+
+## Day 7 (2026-12-23)
+- User-uploaded backend source is authoritative; reorganize domain into layered packages with imports/visibility updated. Avoid splitting into separate Maven modules under strict deadline.
+- Use backend-derived minimized snapshot rather than callbacks; avoids scope tokens, network fanout and model-supplied IDs. Java authorizes assigned case and verifies response IDs/references, eligible coherent shipment group and action before storage.
+- Separate transactions via dedicated Spring bean; case pessimistic lock serializes begin/finalize while @Version protects other workflow edits. Durable actor+key reservation, attempt link, fixed bounded lease, scheduler recovery. Not exactly-once external inference; no automatic retry. Explicit failure preserved using existing Day 4 response contract. Old mock is regression fixture profile only.
+- Correct observed date reasoning error by rendering recommendation explanation from deterministic evidence findings/as-of; Groq still selects action and citations. Do not publish unvalidated draft prose or claim semantic guarantee. Manager remains required.
+- V4 additive migration, no prior migration changes. No new dependencies. User local Maven/PostgreSQL/Groq gate required.
+
+
+## Day 8 (2026-12-23)
+- User asked to build UI before manual live verification; 79 existing Java/Python automated tests passed. Combine Day 7/8 live gate via UI, not a substitute for negative automated tests.
+- React, Vite, CSS and native Fetch without component libraries. Minimal three-role workspace and public Spring APIs only. No fake demo data or client-side duplicated business logic in runtime. Page-level filters are labeled; no new backend API.
+- Store tab-session JWT, revalidate server user, clear on 401/logout; unresolved per-actor POST keys retained for explicit same-body retries. No client Groq credentials. No automatic investigation retries; backend authoritative.

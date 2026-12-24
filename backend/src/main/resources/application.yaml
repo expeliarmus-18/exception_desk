@@ -30,6 +30,11 @@ app:
   security:
     jwt-secret: ${JWT_SECRET}
     allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+  ai:
+    url: ${AI_SERVICE_URL:http://127.0.0.1:8000}
+    internal-secret: ${INTERNAL_SERVICE_SECRET:}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:90}
+    recovery-delay-ms: 30000
   workflow:
     mock-investigation-enabled: ${MOCK_INVESTIGATION_ENABLED:false}
   demo:

@@ -1,5 +1,7 @@
 package com.exceptiondesk.backend;
 
+import com.exceptiondesk.backend.controller.HealthController;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;

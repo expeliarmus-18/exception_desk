@@ -1,5 +1,7 @@
 package com.exceptiondesk.backend;
 
+import com.exceptiondesk.backend.entity.Shipment;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -33,6 +35,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "app.demo.manager-password=Fixture_Manager_Only_42",
         "app.security.allowed-origins=http://localhost:5173"
 })
+@org.springframework.test.context.ActiveProfiles("workflow-fixture")
 @AutoConfigureMockMvc
 @Transactional
 class WorkflowIntegrationTest {

@@ -1,3 +1,0 @@
-package com.exceptiondesk.backend.domain;
-
-public enum CaseStatus { OPEN, INVESTIGATING, INVESTIGATION_FAILED, RECOMMENDATION_READY, PENDING_APPROVAL, RESOLVED, REJECTED }

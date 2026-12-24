@@ -1,5 +1,7 @@
 # Day 4 — Case workflow (Windows PowerShell)
 
+> Historical setup: Day 7 supersedes the local mock workflow. Use DAY07_SETUP.md for the real AI integration. The Day 4 fixture now requires an explicit test profile.
+
 Prerequisite: Day 3 has passed 23 automated tests and 8 Postman checks, merged cleanly into main. Begin on feature/day04-workflow. This incremental ZIP is based on the saved Day 3 artifact rather than a fresh clone of the user's Git repository; review differences and preserve local changes. Only files in PATCH_MANIFEST.md are included. No new Maven dependencies and no new database/schema/user setup.
 
 ## Apply and test

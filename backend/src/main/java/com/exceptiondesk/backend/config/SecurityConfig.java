@@ -1,7 +1,7 @@
 package com.exceptiondesk.backend.config;
 
 import com.exceptiondesk.backend.auth.AuthService;
-import com.exceptiondesk.backend.entity.UserRole;
+import com.exceptiondesk.backend.enums.UserRole;
 import com.exceptiondesk.backend.error.ApiProblems;
 import com.exceptiondesk.backend.repository.UserRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;

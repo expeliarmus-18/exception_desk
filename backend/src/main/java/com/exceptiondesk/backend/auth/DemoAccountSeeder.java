@@ -1,6 +1,6 @@
 package com.exceptiondesk.backend.auth;
 
-import com.exceptiondesk.backend.entity.UserRole;
+import com.exceptiondesk.backend.enums.UserRole;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;

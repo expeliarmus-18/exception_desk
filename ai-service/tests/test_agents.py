@@ -115,6 +115,17 @@ class AgentsTests(unittest.TestCase):
         self.assertNotIn("SYNTHETIC-CUSTOMER", json.dumps(self.calls))
         self.assertNotIn("SYNTHETIC-TRACK", json.dumps(self.calls))
 
+    def test_model_unverified_prose_not_published(self):
+        orchestrator, _ = self.orchestrator(modify_draft=lambda draft:
+            draft.update(summary="Refund executed", rationale="December 14 is after December 15",
+                         missing_information=["Invented carrier detail"]))
+        result = orchestrator.run(InvestigationRequest.model_validate(make_request()))
+        self.assertEqual(result.recommendation.action, Action.CHECK_CARRIER_STATUS)
+        self.assertNotIn("Refund executed", result.recommendation.summary)
+        self.assertNotIn("December 14", result.recommendation.rationale)
+        self.assertIn("As of", result.recommendation.rationale)
+        self.assertNotIn("Invented carrier detail", result.recommendation.missing_information)
+
     def test_other_two_categories_normal_result(self):
         for category in ["DELIVERED_NOT_RECEIVED", "INCORRECT_OR_DAMAGED_PRODUCT"]:
             with self.subTest(category=category):

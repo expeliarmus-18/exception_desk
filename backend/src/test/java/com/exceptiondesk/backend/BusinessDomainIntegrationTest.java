@@ -1,6 +1,8 @@
 package com.exceptiondesk.backend;
 
-import com.exceptiondesk.backend.domain.DemoBusinessSeeder;
+import com.exceptiondesk.backend.entity.Shipment;
+
+import com.exceptiondesk.backend.seeder.DemoBusinessSeeder;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
